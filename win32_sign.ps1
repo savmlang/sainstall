@@ -15,8 +15,10 @@ foreach ($arg in $args) {
   "Signing: $arg"
 }
 
+$pfxPath = Resolve-Path "$PSScriptRoot/sign.pfx"
+
 & $signtool sign /debug `
-  /s "My" /sha1 "$thumbprint" `
+  /s "My" /f "$pfxPath" `
   /fd SHA512 /tr "http://timestamp.digicert.com" `
   /td SHA512 /v `
   @args

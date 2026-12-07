@@ -2,7 +2,7 @@ $b64 = $env:WIN32_PFX_BASE64
 $bytes = [System.Convert]::FromBase64String($b64)
 
 "" > sign.pfx
-$pfxPath = Resolve-Path "./sign.pfx"
+$pfxPath = Resolve-Path "$PSScriptRoot/sign.pfx"
 
 [System.IO.File]::WriteAllBytes($pfxPath, $bytes)
 
@@ -21,5 +21,3 @@ $store.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite
 $store.Add($pfx)
 
 $pfx.Thumbprint > "$PSScriptRoot/thumb.txt"
-
-Remove-Item "./sign.pfx"
