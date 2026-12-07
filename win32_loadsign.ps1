@@ -1,7 +1,7 @@
 $b64 = $env:WIN32_PFX_BASE64
 $bytes = [System.Convert]::FromBase64String($b64)
 
-"" > sign.pfx
+"" > "$PSScriptRoot/sign.pfx"
 $pfxPath = Resolve-Path "$PSScriptRoot/sign.pfx"
 
 [System.IO.File]::WriteAllBytes($pfxPath, $bytes)
