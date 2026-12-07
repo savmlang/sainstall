@@ -157,18 +157,18 @@ overrides:
       - zstd-libs
       - libstdc++
 
-deb:
-  signature:
-    method: debsign
-    signer: Akshanabha Chakraborty <ahqsecret@gmail.com>
-    type: origin
-    key_file: "{%KEYGPG}"
-    key_id: ${GPG_KEY_ID}
+# deb:
+#   signature:
+#     method: debsign
+#     signer: Akshanabha Chakraborty <ahqsecret@gmail.com>
+#     type: origin
+#     key_file: "{%KEYGPG}"
+#     key_id: ${GPG_KEY_ID}
 
-rpm:
-  signature:
-    key_file: "{%KEYGPG}"
-    key_id: ${GPG_KEY_ID}
+# rpm:
+#   signature:
+#     key_file: "{%KEYGPG}"
+#     key_id: ${GPG_KEY_ID}
 
 apk:
   signature:

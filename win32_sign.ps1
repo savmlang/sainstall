@@ -15,7 +15,7 @@ foreach ($arg in $args) {
   "Signing: $arg"
 }
 
-& $signtool sign `
+& $signtool sign /debug `
   /s "My" /sha1 "$thumbprint" `
   /fd SHA512 /tr "http://timestamp.digicert.com" `
   /td SHA512 /v `
