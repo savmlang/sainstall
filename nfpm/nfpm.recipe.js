@@ -17,7 +17,7 @@ const generateC1C2C3 = (ed) => {
 
 const getVersion = () => {
   // We're not being a regexp parser, but this is perfect enough
-  const regexp = /metadata\.savm\.version = "v?([0-9]+\.[0-9]+\.[0-9]+(.*)?)"/;
+  const regexp = /version = "([0-9]+\.[0-9]+\.[0-9]+(.*)?)"/;
 
   let v;
   readFileSync(join(import.meta.dirname, "../../Cargo.toml"))

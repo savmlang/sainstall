@@ -78,6 +78,14 @@ contents:
       mode: 0755
       owner: root
 
+  # SAVM Compilers Library
+  - src: /opt/savm/libsavmcodegen.so
+    dst: /usr/lib/libsavmcodegen.so
+    type: symlink
+    file_info:
+      mode: 0755
+      owner: root
+
   # Install SaVM Binaries
   - src: /opt/savm/savmrun
     dst: /usr/bin/savmrun
