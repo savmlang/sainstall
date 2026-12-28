@@ -1,12 +1,12 @@
 use windows::Win32::System::Com::{CoInitialize, CoUninitialize};
 
 use crate::{
-  Config, SDKConfig, Slice, StringSlice, ToolConfig, WinConfig, install_info, uninstall,
+  install_info, uninstall, Config, SDKConfig, Slice, StringSlice, ToolConfig, WinConfig,
 };
 use core::str;
 use std::{
   env::current_exe,
-  ffi::{CStr, OsStr, c_char},
+  ffi::{c_char, CStr, OsStr},
   hint::unreachable_unchecked,
   io::{BufRead, Write},
   slice,
@@ -27,7 +27,7 @@ enum Page {
 static NOINPUT: AtomicBool = AtomicBool::new(false);
 
 #[unsafe(no_mangle)]
-pub extern "C" fn cli(args: Slice<*const c_char>, license: StringSlice, zip: Slice<u8>) {
+pub extern "C" fn cli(args: Slice<*const c_char>, license: StringSlice, targz: Slice<u8>) {
   let guard = unsafe { ComGuard(CoInitialize(None).is_ok()) };
 
   let argv = unsafe {
@@ -163,7 +163,7 @@ pub extern "C" fn cli(args: Slice<*const c_char>, license: StringSlice, zip: Sli
       str::from_utf8_unchecked(slice::from_raw_parts(license.pt, license.len))
     }),
     Page::Install => {
-      install_info(cb, installed, repair, false, config, zip);
+      install_info(cb, installed, repair, false, config, targz);
     }
     Page::Uninstall => {
       uninstall(done, false);

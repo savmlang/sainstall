@@ -3,7 +3,7 @@ use std::{
 };
 
 use windows::Win32::{
-  Storage::FileSystem::{MOVEFILE_DELAY_UNTIL_REBOOT, MoveFileExW},
+  Storage::FileSystem::{MoveFileExW, MOVEFILE_DELAY_UNTIL_REBOOT},
   System::Threading::ExitProcess,
 };
 use windows_registry::HSTRING;
@@ -17,14 +17,14 @@ pub mod cli;
 mod dir;
 mod regedit;
 
-mod zip {
-  use std::{io::Cursor, path::Path};
-  use zip::ZipArchive;
+mod tar {
+  use flate2::read::GzDecoder;
+  use std::path::Path;
 
   pub fn extract<T: AsRef<Path>>(directory: T, inner: &[u8]) {
-    let mut archive = ZipArchive::new(Cursor::new(inner)).unwrap();
-
-    archive.extract(directory).unwrap();
+    tar::Archive::new(GzDecoder::new(inner))
+      .unpack(directory)
+      .unwrap();
   }
 }
 
@@ -76,7 +76,7 @@ pub extern "C" fn install_info(
   autoexit: bool,
 
   config: Config,
-  zip: Slice<u8>,
+  targz: Slice<u8>,
 ) {
   let path;
   if repair {
@@ -106,8 +106,8 @@ pub extern "C" fn install_info(
   {
     cb(s("Copying Core Runtime..."), 1.0 / steps);
 
-    zip::extract(&path, unsafe {
-      core::slice::from_raw_parts(zip.pt, zip.len)
+    tar::extract(&path, unsafe {
+      core::slice::from_raw_parts(targz.pt, targz.len)
     });
   }
 

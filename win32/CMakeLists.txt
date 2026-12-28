@@ -22,7 +22,7 @@ endif()
 
 set(CLI "savm-${TRIPLE}-${EDITION}-installer_cli")
 set(GUI "savm-${TRIPLE}-${EDITION}-installer_gui")
-set(ZIP "savm-${TRIPLE}-${EDITION}.zip")
+set(TARGZ "savm-${TRIPLE}-${EDITION}.tar.gz")
 
 # coreinstaller
 FetchContent_Declare(
@@ -80,7 +80,7 @@ set_target_properties(Slint::Compiler PROPERTIES
 )
 
 # #embed macros, LICENSE
-set(PAYLOAD_BIN_BUILD "${CMAKE_CURRENT_SOURCE_DIR}/../../${ZIP}")
+set(PAYLOAD_BIN_BUILD "${CMAKE_CURRENT_SOURCE_DIR}/../../${TARGZ}")
 
 # SaVM CLI Installer
 add_executable(savm_cli
@@ -97,7 +97,7 @@ target_link_libraries(savm_cli
   ws2_32
   ntdll
 )
-target_link_options(savm_cli PRIVATE 
+target_link_options(savm_cli PRIVATE
   "/MANIFEST:NO"
 )
 target_compile_options(savm_cli PRIVATE /std:c++latest)
@@ -135,11 +135,11 @@ set_target_properties(savm_gui PROPERTIES
 )
 
 target_compile_options(savm_gui PRIVATE /std:c++latest)
-target_include_directories(savm_gui 
+target_include_directories(savm_gui
   PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated"
   PRIVATE "${slint_SOURCE_DIR}/include/slint"
 )
-target_link_libraries(savm_gui 
+target_link_libraries(savm_gui
   PRIVATE CoreInstaller::Static
   PRIVATE Slint::Static
   ws2_32
@@ -150,8 +150,8 @@ target_link_libraries(savm_gui
   userenv
 )
 
-target_link_options(savm_gui PRIVATE 
-  "/SUBSYSTEM:WINDOWS" 
+target_link_options(savm_gui PRIVATE
+  "/SUBSYSTEM:WINDOWS"
   "/ENTRY:mainCRTStartup"
   "/MANIFEST:NO"
 )
@@ -162,15 +162,15 @@ set(GUI_PATH "$<TARGET_FILE:savm_gui>")
 
 # 2. Use double quotes so variables expand properly
 install(CODE "
-  file(INSTALL 
+  file(INSTALL
     \"${CLI_PATH}\"
     DESTINATION \"\${CMAKE_INSTALL_PREFIX}/\"
   )
-  file(INSTALL 
+  file(INSTALL
     \"${GUI_PATH}\"
     DESTINATION \"\${CMAKE_INSTALL_PREFIX}/\"
   )
-  file(INSTALL 
+  file(INSTALL
     \"${PAYLOAD_BIN_BUILD}\"
     DESTINATION \"\${CMAKE_INSTALL_PREFIX}/\"
   )

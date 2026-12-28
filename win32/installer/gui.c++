@@ -71,8 +71,8 @@ int main(int argc, char *argv[])
       return true;
     };
 
-    
-    auto zip = GetAsset(IDR_ZIPFILE);
+
+    auto tar = GetAsset(IDR_TARFILE);
     install_info(
       status,
       []() {
@@ -87,16 +87,16 @@ int main(int argc, char *argv[])
       true,
       config,
       Slice {
-        .pt = (char*)zip.data(),
-        .len = zip.size()
+        .pt = (char*)tar.data(),
+        .len = tar.size()
       }
-    ); 
+    );
   }).detach(); });
   window->on_startuninstall([]()
                             {
     // thread logic
     std::jthread([]() {
-        
+
         auto status_callback = []() {
             slint::blocking_invoke_from_event_loop([]() {
                 if (auto windl = ComponentWeakHandle<MainWindow>(*wnd).lock()) {

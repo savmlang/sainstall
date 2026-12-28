@@ -71,6 +71,13 @@ contents:
       mode: 0755
       owner: root
 
+  - src: /opt/savm/libsartc.so
+    dst: /usr/lib/libsartc.so
+    type: symlink
+    file_info:
+      mode: 0755
+      owner: root
+
   - src: /opt/savm/libsasmc.so
     dst: /usr/lib/libsasmc.so
     type: symlink

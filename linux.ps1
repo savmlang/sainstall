@@ -1,9 +1,9 @@
-Copy-Item -Path "../$env:PACKAGE.zip" -Destination "./dist/$env:PACKAGE.zip"
+Copy-Item -Path "../$env:PACKAGE.tar.gz" -Destination "./dist/$env:PACKAGE.tar.gz"
 
 sh ./linux.sh
 
 New-Item -Path tmp -ItemType Directory -ErrorAction SilentlyContinue
-Expand-Archive -Path "./dist/$env:PACKAGE.zip" -DestinationPath "./tmp" -Force
+tar -xzf "./dist/$env:PACKAGE.tar.gz" -C "./tmp"
 
 # Pre ENV
 $nfpmpkgsgnu = "archlinux", "deb", "rpm", "srpm"

@@ -16,7 +16,7 @@ int main(int argc, char *argv[])
               << std::endl;
 
     auto license = GetAsset(IDR_LICENSE);
-    auto zip = GetAsset(IDR_ZIPFILE);
+    auto tar = GetAsset(IDR_TARFILE);
 
     cli(
         SliceAny{
@@ -26,8 +26,8 @@ int main(int argc, char *argv[])
             (char *)license.data(),
             license.size()},
         Slice{
-            (char *)zip.data(),
-            zip.size()});
+            (char *)tar.data(),
+            tar.size()});
 
     return 0;
 }

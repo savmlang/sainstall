@@ -6,7 +6,7 @@
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 
-IDR_ZIPFILE     RCDATA     "../../dist.zip"
+IDR_TARFILE     RCDATA     "../../dist.tar.gz"
 IDR_LICENSE     RCDATA     "../../LICENSE"
 
 // 2. Metadata

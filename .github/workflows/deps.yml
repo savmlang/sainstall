@@ -1,4 +1,4 @@
-name: Build Slint + Coreinstaller
+name: Build Installation & Build Deps
 
 on:
   push:
@@ -8,9 +8,87 @@ on:
     paths:
       - slint.version
       - coreinstaller/**
+      - sysroot/**
 
 jobs:
-  win32:
+  cross_linux:
+    name: Build Linux Sysroot
+
+    strategy:
+      matrix:
+        target:
+          # GLIBC
+          - triple: armv7-unknown-linux-gnueabihf
+            arch: armhf
+            glibc: true
+
+          - triple: powerpc64le-unknown-linux-gnu
+            arch: ppc64el
+            glibc: true
+
+          - triple: riscv64gc-unknown-linux-gnu
+            arch: riscv64
+            glibc: true
+
+          # MUSL Sysroots
+          - triple: x86_64-unknown-linux-musl
+            arch: linux/amd64
+            glibc: false
+
+          - triple: i686-unknown-linux-musl
+            arch: linux/386
+            glibc: false
+
+          - triple: aarch64-unknown-linux-musl
+            arch: linux/arm64/v8
+            glibc: false
+
+          - triple: armv7-unknown-linux-musleabihf
+            arch: linux/arm/v7
+            glibc: false
+
+          - triple: riscv64gc-unknown-linux-musl
+            arch: linux/riscv64
+            glibc: false
+
+          - triple: powerpc64le-unknown-linux-musl
+            arch: linux/ppc64le
+            glibc: false
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v7
+
+      - name: Build Sysroot
+        if: matrix.target.glibc == true
+        run: |
+          export TRIPLE="${{ matrix.target.triple }}"
+          export ARCH="${{ matrix.target.arch }}"
+
+          bash sysroot/cross/sysroot.sh
+
+      - name: Build musl sysroot
+        if: matrix.target.glibc == false
+        run: |
+          export TRIPLE="${{ matrix.target.triple }}"
+          export TARGET_PLATFORM="${{ matrix.target.arch }}"
+
+          bash sysroot/musl/sysroot.sh
+
+      - name: Upload Sysroot
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target.triple }}
+          archive: false
+          path: |
+            sysroot_${{ matrix.target.triple }}.tar.gz
+
+  slint_win32:
     name: Build (${{ matrix.target }})
 
     runs-on: ${{ matrix.runner || 'windows-11-arm' }}
@@ -98,7 +176,7 @@ jobs:
     permissions:
       contents: write
 
-    needs: [win32]
+    needs: [cross_linux, slint_win32]
 
     runs-on: windows-11-arm
 

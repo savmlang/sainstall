@@ -1,1 +1,1 @@
-Copy-Item -Path "../$env:PACKAGE.zip" -Destination "./dist/$env:PACKAGE.zip"
+Copy-Item -Path "../$env:PACKAGE.tar.gz" -Destination "./dist/$env:PACKAGE.tar.gz"

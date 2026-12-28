@@ -1,0 +1,21 @@
+#! /usr/bin/bash
+
+sudo apt update && sudo apt install -y clang lld llvm debootstrap symlinks qemu-user-binfmt binfmt-support
+
+export SYSROOT=$(pwd)/cross/
+export DISTRO=trixie
+
+# Setup SYSROOT
+rm -rf $SYSROOT || true
+mkdir -p $SYSROOT || true
+sudo debootstrap --arch=$ARCH --variant=minbase $DISTRO $SYSROOT https://deb.debian.org/debian
+
+# Install Dependencies
+sudo chroot $SYSROOT /bin/sh -c \
+  "apt-get update && apt-get install -y libc6-dev gcc g++ build-essential libstdc++-14-dev"
+
+# Resolve Symlinks
+sudo symlinks -cr $SYSROOT
+sudo chown -R $(whoami):$(whoami) $SYSROOT
+
+tar -czf "sysroot_$TRIPLE.tar.gz" -C "$(pwd)" cross

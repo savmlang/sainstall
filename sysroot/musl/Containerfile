@@ -1,0 +1,25 @@
+FROM alpine:3.25
+
+# Generate sysroot
+RUN apk update && apk add --no-cache \
+  compiler-rt \
+  \
+  libunwind-dev \
+  \
+  g++ gcc \
+  libstdc++-dev \
+  \
+  musl-dev \
+  libgcc \
+  \
+  clang22-dev \
+  build-base \
+  alpine-sdk \
+  \
+  libxml2-dev \
+  libxml2-static \
+  \
+  sqlite-dev \
+  sqlite-static \
+  \
+  libffi-dev
