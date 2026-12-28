@@ -18,4 +18,4 @@ tar -xf $HOME/sysroot.tar.gz -C $SYSROOT
 python3 "$(pwd)/sysroot/fix_sysroots.py" "$SYSROOT"
 sudo chown -R $(whoami):$(whoami) $SYSROOT
 
-tar -czf "sysroot_$TRIPLE.tar.gz" -C "$(pwd)" musl
+tar -czf "sysroot_$TRIPLE.tar.gz" -C "$(pwd)/musl" .
