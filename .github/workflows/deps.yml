@@ -19,15 +19,15 @@ jobs:
         target:
           # GLIBC
           - triple: armv7-unknown-linux-gnueabihf
-            arch: armhf
+            arch: linux/arm/v7
             glibc: true
 
           - triple: powerpc64le-unknown-linux-gnu
-            arch: ppc64el
+            arch: linux/ppc64le
             glibc: true
 
           - triple: riscv64gc-unknown-linux-gnu
-            arch: riscv64
+            arch: linux/riscv64
             glibc: true
 
           # MUSL Sysroots
@@ -68,7 +68,7 @@ jobs:
         if: matrix.target.glibc == true
         run: |
           export TRIPLE="${{ matrix.target.triple }}"
-          export ARCH="${{ matrix.target.arch }}"
+          export TARGET_PLATFORM="${{ matrix.target.arch }}"
 
           bash sysroot/cross/sysroot.sh
 

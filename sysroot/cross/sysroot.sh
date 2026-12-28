@@ -1,21 +1,21 @@
-#! /usr/bin/bash
+sudo apt update && sudo apt install -y clang lld llvm symlinks qemu-user-binfmt binfmt-support
 
-sudo apt update && sudo apt install -y clang lld llvm debootstrap symlinks qemu-user-binfmt binfmt-support
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+SYSROOT=$(pwd)/musl
 
-export SYSROOT=$(pwd)/cross/
-export DISTRO=trixie
+# Build the SYSROOT
+sudo podman build --platform "$TARGET_PLATFORM" -t ahqrt-sysroot:latest $SCRIPT_DIR
+ahqsysroot=$(sudo podman create --platform "$TARGET_PLATFORM" ahqrt-sysroot:latest)
+sudo podman export $ahqsysroot -o $HOME/sysroot.tar.gz
+sudo podman rm $ahqsysroot
 
-# Setup SYSROOT
+# Extract sysroot
 rm -rf $SYSROOT || true
-mkdir -p $SYSROOT || true
-sudo debootstrap --arch=$ARCH --variant=minbase $DISTRO $SYSROOT https://deb.debian.org/debian
+mkdir $SYSROOT || true
 
-# Install Dependencies
-sudo chroot $SYSROOT /bin/sh -c \
-  "apt-get update && apt-get install -y libc6-dev gcc g++ build-essential libstdc++-14-dev"
+tar -xf $HOME/sysroot.tar.gz -C $SYSROOT
 
-# Resolve Symlinks
-sudo symlinks -cr $SYSROOT
+python3 "$(pwd)/sysroot/fix_sysroots.py" "$SYSROOT"
 sudo chown -R $(whoami):$(whoami) $SYSROOT
 
-tar -czf "sysroot_$TRIPLE.tar.gz" -C "$(pwd)" cross
+tar -czf "sysroot_$TRIPLE.tar.gz" -C "$(pwd)" musl

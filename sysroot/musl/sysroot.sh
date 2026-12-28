@@ -15,7 +15,7 @@ mkdir $SYSROOT || true
 
 tar -xf $HOME/sysroot.tar.gz -C $SYSROOT
 
-sudo symlinks -cr $SYSROOT
+python3 "$(pwd)/sysroot/fix_sysroots.py" "$SYSROOT"
 sudo chown -R $(whoami):$(whoami) $SYSROOT
 
 tar -czf "sysroot_$TRIPLE.tar.gz" -C "$(pwd)" musl

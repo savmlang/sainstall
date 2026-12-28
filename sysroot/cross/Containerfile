@@ -1,0 +1,5 @@
+FROM ubuntu:24.04
+
+# Generate sysroot
+RUN apt update && apt install -y \
+  libc6-dev gcc g++ build-essential libstdc++-14-dev
